@@ -12,7 +12,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-TC_REV="e2c0dede0f485a7ff00aee064890ac67a4817c5ec5ad70138c43577722649241"
+TC_REV="4065515c95f02d8876a6cbd115f014d9ec14835c1"
 
 rm -rf build/time-computer
 mkdir -p build
