@@ -61,8 +61,17 @@ if [ -z "${ok}" ]; then
   systemctl --user --no-pager status apertureshift-web.service | head -20 >&2 || true
   fail "container did not answer on 127.0.0.1:${PORT}"
 fi
-grep -q "Roads to the Future" /tmp/as-index.html || fail "hub marker missing from served /"
-grep -q "Road Card" /tmp/as-index.html || fail "XP Road Card missing from served /"
+grep -q "Ultima" /tmp/as-index.html || fail "Ultima marker missing from served /"
+curl -fsS "http://127.0.0.1:${PORT}/games.html" -o /tmp/as-games.html || fail "games shelf did not answer"
+grep -q "Road Card" /tmp/as-games.html || fail "XP Road Card missing from served /games.html"
+curl -fsS "http://127.0.0.1:${PORT}/ultima/" -o /tmp/as-ultima.html || fail "workstation did not answer at /ultima/"
+grep -q "ULTIMA" /tmp/as-ultima.html || fail "workstation marker missing from served /ultima/"
+code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:${PORT}/ultima/bux.wasm")
+[ "${code}" = "200" ] || fail "ultima/bux.wasm returned ${code}"
+served_wasm_sha=$(curl -fsS "http://127.0.0.1:${PORT}/ultima/bux.wasm" | sha256sum | awk '{print $1}')
+staged_wasm_sha=$(sha256sum "${SITE}/ultima/bux.wasm" | awk '{print $1}')
+[ "${served_wasm_sha}" = "${staged_wasm_sha}" ] || fail "served bux.wasm sha ${served_wasm_sha} != staged ${staged_wasm_sha}"
+echo "workstation: /ultima/ serves, bux.wasm sha256=${served_wasm_sha}"
 code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:${PORT}/word-home.html")
 [ "${code}" = "200" ] || fail "word-home.html returned ${code}"
 code404=$(curl -s -o /tmp/as-404.html -w '%{http_code}' "http://127.0.0.1:${PORT}/no-such-road-daily-better-check")

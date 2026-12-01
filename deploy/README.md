@@ -43,3 +43,17 @@ container, and curls the loopback endpoint for the new hub.
 
 This restores the old docroot serving exactly as before; the container
 can keep running harmlessly on its loopback port.
+
+## The Ultima workstation (/ultima/)
+
+The front page now primarily hosts Ultima, and the workstation at
+`/ultima/` is part of the publish tree like everything else: it is
+built from `wbic16/time-computer` by the repo-root `build-ultima.sh`
+(the pinned time-computer revision lives in that script), verified
+headlessly there, and the built files (`index.html`, `ultima.js`,
+`bux.wasm`) are committed under `ultima/`. To move the workstation
+forward: bump the pin, run `./build-ultima.sh`, commit, deploy as
+usual. The box-side deploy verifies the served `bux.wasm` byte-for-byte
+against the staged file. The games hub moved to `games.html`; the 18
+game pages kept their root paths, so Road Card stamps (browser
+localStorage, origin-scoped) and existing links survive.

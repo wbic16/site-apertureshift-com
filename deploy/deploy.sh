@@ -46,21 +46,24 @@ if [ -f "${ROOT}/ghget.py" ]; then
   HEAD_SHA="$(python3 -c "import json;print(json.load(open('${TMPD}/ref.json'))['object']['sha'])")"
   python3 "${ROOT}/ghget.py" "/repos/${REPO}/git/commits/${HEAD_SHA}" "${TMPD}/commit.json" >/dev/null
   TREE_SHA="$(python3 -c "import json;print(json.load(open('${TMPD}/commit.json'))['tree']['sha'])")"
-  python3 "${ROOT}/ghget.py" "/repos/${REPO}/git/trees/${TREE_SHA}" "${TMPD}/tree.json" >/dev/null
+  python3 "${ROOT}/ghget.py" "/repos/${REPO}/git/trees/${TREE_SHA}?recursive=1" "${TMPD}/tree.json" >/dev/null
   python3 - "${TMPD}/tree.json" "${PUBLISH}" <<'PY'
 import json, hashlib, os, sys
 tree = json.load(open(sys.argv[1])); pub = sys.argv[2]
 remote = {e["path"]: e["sha"] for e in tree["tree"] if e["type"] == "blob"}
 bad = []
-for name in sorted(os.listdir(pub)):
-    p = os.path.join(pub, name)
-    if not os.path.isfile(p): continue
-    data = open(p, "rb").read()
-    blob = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
-    if remote.get(name) != blob: bad.append(name)
+local = []
+for dirpath, _dirs, files in os.walk(pub):
+    for fn in files:
+        p = os.path.join(dirpath, fn)
+        rel = os.path.relpath(p, pub)
+        local.append(rel)
+        data = open(p, "rb").read()
+        blob = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+        if remote.get(rel) != blob: bad.append(rel)
 if bad:
     print("MISMATCH vs repo tree:", bad); sys.exit(1)
-print(f"publish tree verified: {len(remote)} repo blobs, all local files match")
+print(f"publish tree verified: {len(remote)} repo blobs, all {len(local)} local files match")
 PY
   rm -rf "${TMPD}"
 else
@@ -73,11 +76,11 @@ fi
 echo "== building staging bundle =="
 STAGE="${HERE}/.stage"
 rm -rf "${STAGE}"; mkdir -p "${STAGE}/site"
-for f in "${PUBLISH}"/*; do
-  [ -f "${f}" ] || continue
-  [ "$(basename "${f}")" = "AGENTS.md" ] && continue
-  cp "${f}" "${STAGE}/site/"
-done
+( cd "${PUBLISH}" && find . -type f ! -name "AGENTS.md" -print0 | sort -z | \
+  while IFS= read -r -d '' f; do
+    mkdir -p "${STAGE}/site/$(dirname "${f}")"
+    cp "${f}" "${STAGE}/site/${f}"
+  done )
 cp "${HERE}/deploy-remote.sh" "${HERE}/apertureshift-web.container" \
    "${HERE}/apertureshift.com.vhost" "${HERE}/default.conf" "${STAGE}/"
 ( cd "${STAGE}" && find site -type f | sort | xargs sha256sum > manifest.sha256 )
@@ -123,8 +126,8 @@ fi
 echo "== public state of https://apertureshift.com =="
 acore_sh <<'EOF'
 body=$(curl -fsS https://apertureshift.com/ 2>/dev/null || echo "")
-if echo "${body}" | grep -q "Roads to the Future"; then
-  echo "LIVE: the new hub is serving publicly."
+if echo "${body}" | grep -q "Ultima"; then
+  echo "LIVE: the Ultima front page is serving publicly."
 else
   echo "NOT YET LIVE: the old page still serves (expected until Will runs the vhost cutover)."
 fi
