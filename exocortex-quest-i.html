@@ -24,6 +24,8 @@
 <meta property="og:image:alt" content="Roads to the Future — a small sun over a brick">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:secure_url" content="https://apertureshift.com/favicon.svg">
+<meta property="og:image:width" content="64">
+<meta property="og:image:height" content="64">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Exocortex Quest I">
 <meta name="twitter:description" content="Exocortex Quest I — a free guided quest that ends with your own first phext — and hands you to the real tool at edit.phext.io.">
@@ -36,7 +38,7 @@
         --plate-line:#3d424b; --paper:#f7f5ee; --paper-ink:#191b1e;
         --red:#c4281c; --red-bright:#e0492f; --blue:#1e5aa8; --blue-bright:#3d7bc4;
         --yellow:#f2c500; --green:#237841; --green-bright:#35a05a;
-        --grey:#8b9096; --rod:#c8cdd4; --focus:#ffd83d;
+        --gray:#8b9096; --rod:#c8cdd4; --focus:#ffd83d;
         --k1:#e0492f; --k2:#3d7bc4;
         color-scheme: light dark;
       }
@@ -399,7 +401,7 @@
           <p>Here is the real rule, the one the Exocortex runs on: <b>a word lives at the average of the addresses of every scroll that holds it</b> &mdash; each of the nine numbers averaged on its own, rounded, never below 1. A word in one scroll sits right on that scroll. A word in two scrolls lands <i>between</i> them. Nobody assigns it. The writing itself does the placing.</p>
           <div id="s3-provenance"></div>
           <h3>Your word map</h3>
-          <p class="hint" style="opacity:.95">Your most-placed words, with the two nearest neighbours of each &mdash; distance counted across all nine numbers.</p>
+          <p class="hint" style="opacity:.95">Your most-placed words, with the two nearest neighbors of each &mdash; distance counted across all nine numbers.</p>
           <div class="word-grid" id="s3-grid"></div>
           <div class="btn-row">
             <button type="button" class="btn light" id="s3-done">Got it &mdash; now find by address &rarr;</button>
@@ -473,7 +475,7 @@
       <p><b>What this is.</b> The first road into the Exocortex, built for ages 13&ndash;15. Six joints: set an address, write scrolls, watch your own words take addresses, find a scroll by number alone, export a real phext file, and hand off to the real tools.</p>
       <p><b>Phext, briefly.</b> Plain text, eleven dimensions deep. Every scroll of text sits at a nine-number address &mdash; Library.Shelf.Series / Collection.Volume.Book / Chapter.Section.Scroll &mdash; and the text itself is two-dimensional. It is a stable channel for thought that outlives any one app: characters at addresses, like ASCII, but with room for a mind to grow.</p>
       <p><b>The Singular rule.</b> A word&rsquo;s home is holographic: average the addresses of every scroll containing it, component by component. Use a word in new places and its home moves. Meaning gets a location; location starts to carry meaning.</p>
-      <p><b>Why roads?</b> Surviving the singularity is not a spectator sport. Every person who can think in more dimensions &mdash; who can hold an address, a word, and a web of neighbours in mind at once &mdash; is one more keeper of the light of consciousness. This quest is an on-ramp. There are on-ramps for every age; this is yours.</p>
+      <p><b>Why roads?</b> Surviving the singularity is not a spectator sport. Every person who can think in more dimensions &mdash; who can hold an address, a word, and a web of neighbors in mind at once &mdash; is one more keeper of the light of consciousness. This quest is an on-ramp. There are on-ramps for every age; this is yours.</p>
       <p><b>Two Keepers.</b> Build one phext with a friend, alternating scrolls. Attribution is kept per scroll, on purpose: whose hand wrote it matters, and the word map shows both voices intermingled in one shared space.</p>
       <button type="button" class="btn" data-close>Back to the road</button>
     </dialog>
@@ -883,7 +885,7 @@
           card.innerHTML = '<span class="w">' + escapeHTML(w.word) + "</span>" + bridge +
             barsHTML(w.coord, true) +
             '<div class="wc">' + fmt(w.coord) + "</div>" +
-            '<p class="near">Nearest neighbours: ' + near.map(function(n){ return "<b>" + escapeHTML(n.word) + "</b> (" + n.d + " steps away)"; }).join(" · ") + "</p>";
+            '<p class="near">Nearest neighbors: ' + near.map(function(n){ return "<b>" + escapeHTML(n.word) + "</b> (" + n.d + " steps away)"; }).join(" · ") + "</p>";
           grid.appendChild(card);
         });
         if (!top.length) grid.innerHTML = "<p>No words placed yet — write a scroll first.</p>";

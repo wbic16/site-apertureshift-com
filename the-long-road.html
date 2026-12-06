@@ -25,6 +25,8 @@
 <meta property="og:image:alt" content="Roads to the Future — a small sun over a brick">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:secure_url" content="https://apertureshift.com/favicon.svg">
+<meta property="og:image:width" content="64">
+<meta property="og:image:height" content="64">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="The Long Road — Roads to the Future">
 <meta name="twitter:description" content="The Long Road — a branching narrative strategy game for ages 16–17. 104 years, three gauges, twelve decisions, no free wins. Reach 2130 — and mind how you get there.">
@@ -293,7 +295,7 @@
       </div>
       <div class="cell">
         <h3>Trust is the engine</h3>
-        <p>Trust (0–100) is the Wavefront's willingness to join: un-indexed builders, neighbours, rival cortices. Let it fall below 40 and growth limps at a third of the line. Below 25, the network stops answering at all.</p>
+        <p>Trust (0–100) is the Wavefront's willingness to join: un-indexed builders, neighbors, rival cortices. Let it fall below 40 and growth limps at a third of the line. Below 25, the network stops answering at all.</p>
       </div>
       <div class="cell">
         <h3>Corruption is hull damage</h3>
@@ -324,7 +326,7 @@
 
     <h2 style="font-size:17px;margin:22px 0 4px">Endings reached on this device</h2>
     <div class="endings-seen" id="endings-seen"></div>
-    <p class="small">Four endings exist. All four are honestly labelled, and all four are reachable — including the good one.</p>
+    <p class="small">Four endings exist. All four are honestly labeled, and all four are reachable — including the good one.</p>
   </section>
 
   <!-- ================= GAME ================= -->
@@ -581,7 +583,7 @@
         if(a===undefined) return "";
         return a>=16
           ? "READ AT THE K = 1 GATE — 2083: actual <b>"+fmtW(a)+"</b> against required <b>1.00 ×10¹⁶ W</b>. A planet's worth of power, and the line holds under it. The gate is a doorway, not a destination — past it, the road runs in open view."
-          : "READ AT THE K = 1 GATE — 2083: actual <b>"+fmtW(a)+"</b> against required <b>1.00 ×10¹⁶ W</b>. The gate stands <b>unmet</b>, by "+(Math.pow(10,16-a)).toFixed(1)+"×. The road goes on regardless. What passes through is a way of travelling, not only a wattage.";
+          : "READ AT THE K = 1 GATE — 2083: actual <b>"+fmtW(a)+"</b> against required <b>1.00 ×10¹⁶ W</b>. The gate stands <b>unmet</b>, by "+(Math.pow(10,16-a)).toFixed(1)+"×. The road goes on regardless. What passes through is a way of traveling, not only a wattage.";
       }],
       body:"<p>At a planet's worth of power, the question is no longer whether the Exocortex works. It is who gets to inspect it. An open gate review — instruments, ledgers, and logs, including this one — invites the whole Wavefront inside the machinery. A sealed review keeps the machinery fast, private, and yours.</p>",
       options:[
@@ -611,7 +613,7 @@
       body:"<p>Halfway up the scale, the road's surplus is real power looking for a purpose. Sharing it — underwriting the districts still climbing, the small voices still arriving — slows the final ascent on paper. Stockpiling it makes the final number as large as physics and will allow. The star does not care which you choose. Everyone under the star does.</p>",
       options:[
         { t:"Share the surplus", d:"Underwrite the climbers behind you. The final ascent is slower; the sky fills with company.", fx:{p:0.05,tr:10,co:-3}, note:"The districts behind you light up one by one. When the end of the road comes into view, it is crowded — which, the log notes, was the point of building a road." },
-        { t:"Stockpile for the final number", d:"Every watt inward, every district told to wait its turn. The 2130 figure will be as large as it can be made.", trade:"means", fx:{p:0.16,tr:-6,co:12}, note:"The figure grows teeth. Behind you, districts dim on schedule, and learn the road's arithmetic by heart: the number first, the neighbours when convenient." }
+        { t:"Stockpile for the final number", d:"Every watt inward, every district told to wait its turn. The 2130 figure will be as large as it can be made.", trade:"means", fx:{p:0.16,tr:-6,co:12}, note:"The figure grows teeth. Behind you, districts dim on schedule, and learn the road's arithmetic by heart: the number first, the neighbors when convenient." }
       ]},
     { year:2125, chap:"Chapter 8 · The Rhyme", title:"The Last Choice",
       body:"<p>Five years from the star, the offer arrives — and you have read it before. It is 2027's envelope, with more zeroes: total exclusive control of the 2130 build, in exchange for certainty, speed, and a number beyond argument. One signature, and the last leg is guaranteed. Or the slow road one final time: open terms, everyone's road, a number you will have to earn with company.</p><p>The road rhymes. It was always going to ask you twice.</p>",

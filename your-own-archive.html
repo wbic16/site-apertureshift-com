@@ -25,6 +25,8 @@
 <meta property="og:image:alt" content="Roads to the Future — a small sun over a brick">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:secure_url" content="https://apertureshift.com/favicon.svg">
+<meta property="og:image:width" content="64">
+<meta property="og:image:height" content="64">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Your Own Archive — Roads to the Future">
 <meta name="twitter:description" content="Your Own Archive — for ages 18–20. Map a sample of your own writing against Will Bickford's Singular atlas, entirely on this device, and leave with the seed of your own exocortex: a real phext file.">
@@ -420,9 +422,9 @@
   <p><b>What this is.</b> The 18&ndash;20 road of Roads to the Future: the last on-ramp is not a game about Will&rsquo;s words but a tool for yours. You map a sample of your own writing against his Singular atlas and leave with the seed of your own exocortex &mdash; a real phext file built entirely on this device.</p>
   <p><b>The Singular method.</b> In Will&rsquo;s atlas, a word&rsquo;s address is the average of the addresses of the scrolls containing it, component by component. The atlas was built over his choose-your-own-adventure.phext; this page carries a 90-word sample of it, each word with its earned address and, where the source records it, the number of scrolls it was averaged from. Meaning gets a location; location starts to carry meaning.</p>
   <p><b>Unmapped words.</b> A word of yours that appears in none of the atlas sample&rsquo;s scrolls is not guessed at. By the real placement rule, a word in neither the atlas sample nor the source rests at the far corner: <b>9.9.9/9.9.9/9.9.9</b>. Your unmapped words are listed in full, resting there, until your own scrolls give them somewhere truer to live.</p>
-  <p><b>Your voice coordinate.</b> The component-wise average (rounded half-up, floor 1) of the atlas addresses of your distinct mapped words &mdash; the same holographic merge used to coordinate tasks in the Exocortex, applied to your vocabulary. The strict reading excludes unmapped words, because the atlas cannot place what it has not read; the far-corner reading counts them in at 9.9.9/9.9.9/9.9.9. Both are shown, both labelled, neither hidden.</p>
+  <p><b>Your voice coordinate.</b> The component-wise average (rounded half-up, floor 1) of the atlas addresses of your distinct mapped words &mdash; the same holographic merge used to coordinate tasks in the Exocortex, applied to your vocabulary. The strict reading excludes unmapped words, because the atlas cannot place what it has not read; the far-corner reading counts them in at 9.9.9/9.9.9/9.9.9. Both are shown, both labeled, neither hidden.</p>
   <p><b>Two Voices.</b> Two people map in turn on one device. Between voices the page wipes the first sample&rsquo;s text and keeps only its coordinate and mapped word list &mdash; the wipe is a privacy feature, not a loading screen.</p>
-  <p><b>The tool adjusts.</b> This page is not a frozen answer key. The built-in sample rotates weekly among three; the landmark grounding of the strict reading rotates weekly &mdash; 8 of the atlas&rsquo;s 12 landmark words are dealt in each week, the rest rest out, and the page says which is which; and every analysis is stamped with an instance seed (ISO week plus a per-tab counter, shown as <i>Analysis 2026-W45 &middot; #1</i>) from which the constellation&rsquo;s dealt dimension and the neighbour readout order are dealt. What never changes: the atlas data itself, the averaging rule, the far-corner rule, and anything derived from your own text. Your words are yours and are never re-dealt.</p>
+  <p><b>The tool adjusts.</b> This page is not a frozen answer key. The built-in sample rotates weekly among three; the landmark grounding of the strict reading rotates weekly &mdash; 8 of the atlas&rsquo;s 12 landmark words are dealt in each week, the rest rest out, and the page says which is which; and every analysis is stamped with an instance seed (ISO week plus a per-tab counter, shown as <i>Analysis 2026-W45 &middot; #1</i>) from which the constellation&rsquo;s dealt dimension and the neighbor readout order are dealt. What never changes: the atlas data itself, the averaging rule, the far-corner rule, and anything derived from your own text. Your words are yours and are never re-dealt.</p>
   <p><b>XP:</b> finishing all 18 Roads to the Future games grants you disk space on edit.phext.io as a Volumen-class Wavefront grant. Historic entries are all Incipit-class grants.</p>
   <button type="button" class="btn" data-close>Back to the archive</button>
 </dialog>
@@ -752,7 +754,7 @@
       statHTML(a.mapped.length, "mapped in atlas") +
       statHTML(a.unmapped.length, "at the far corner") +
       statHTML(a.coverage.toFixed(1) + "%", "coverage");
-    $("instance-line").textContent = a.instance + " — the instance seed for this mapping. The constellation's dealt dimension and the neighbour readout order are dealt from it. Your words, their addresses, and the rules never re-deal.";
+    $("instance-line").textContent = a.instance + " — the instance seed for this mapping. The constellation's dealt dimension and the neighbor readout order are dealt from it. Your words, their addresses, and the rules never re-deal.";
     $("rotation-note").textContent = "Landmark rotation, week " + SEED_LABEL + ": the strict reading grounds itself in 8 of the atlas's 12 landmark words. Dealt in this week: " + DEALT_LIST.join(", ") + ". Resting out: " + REST_LIST.join(", ") + "." +
       (a.restingOut.length
         ? " In your sample, " + a.restingOut.join(", ") + " rest" + (a.restingOut.length > 1 ? "" : "s") + " out — excluded from the strict average only. Their addresses everywhere else on this page are unchanged, and the far-corner reading counts them as always."
@@ -965,7 +967,7 @@
     var b = document.createElement("b"); b.textContent = d + " steps";
     $("compare-distance").appendChild(b);
     $("compare-distance").appendChild(document.createTextNode(" across the nine numbers — " +
-      (d <= 60 ? "near neighbours. Your vocabularies live in the same district of the atlas." :
+      (d <= 60 ? "near neighbors. Your vocabularies live in the same district of the atlas." :
        d <= 120 ? "a real walk apart. Shared ground below, and plenty that is each voice's own." :
        "far apart on the map. The words you share are bridges worth noticing.")));
     var shared = s1.mapped.filter(function(w){ return a.mapped.indexOf(w) !== -1; })

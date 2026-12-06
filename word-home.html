@@ -24,6 +24,8 @@
 <meta property="og:image:alt" content="Roads to the Future — a small sun over a brick">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:secure_url" content="https://apertureshift.com/favicon.svg">
+<meta property="og:image:width" content="64">
+<meta property="og:image:height" content="64">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Word Home — Roads to the Future">
 <meta name="twitter:description" content="Word Home — a free same-screen brick game. Find where each word lives in Will Bickford's Singular language: placed, at home, or at the far corner.">
@@ -41,8 +43,8 @@
     --ink-faint:#7c877c;
     --line:#c9cfb4;
     --rod:#8a927f;
-    --grey-node:#a3a8a0;
-    --grey-node-dark:#7e857c;
+    --gray-node:#a3a8a0;
+    --gray-node-dark:#7e857c;
     --red:#cf352a;      --red-dark:#9c241c;   --red-ink:#ffffff;
     --blue:#1f6fd1;     --blue-dark:#155198;  --blue-ink:#ffffff;
     --yellow:#f4b90d;   --yellow-dark:#c08f04;--yellow-ink:#2a2000;
@@ -194,14 +196,14 @@
   .score-brick .turn-tag{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.28);border-radius:99px;padding:3px 9px;color:#fff}
   .score-brick:not(.turn) .turn-tag{display:none}
 
-  /* K'Nex progress rod — wrong rounds stay neutral grey, never red */
+  /* K'Nex progress rod — wrong rounds stay neutral gray, never red */
   .rod-progress{position:relative;height:6px;background:var(--rod);border-radius:3px;margin:26px 10px 8px}
   .rod-progress .node{
     position:absolute;top:50%;width:17px;height:17px;border-radius:50%;
     transform:translate(-50%,-50%);background:var(--surface);border:4px solid var(--rod);
   }
   .rod-progress .node.done{background:var(--green);border-color:var(--green-dark)}
-  .rod-progress .node.done.wrong{background:var(--grey-node);border-color:var(--grey-node-dark)}
+  .rod-progress .node.done.wrong{background:var(--gray-node);border-color:var(--gray-node-dark)}
   .rod-progress .node.now{border-color:var(--yellow-dark);background:var(--yellow);width:21px;height:21px}
   .round-line{display:flex;justify-content:space-between;font-size:12.5px;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-faint);margin:0 2px}
 
@@ -231,7 +233,7 @@
     display:inline-block;font-size:13px;font-weight:800;background:var(--surface-2);color:var(--ink);
     border-radius:999px;padding:4px 11px;border:1.5px solid var(--line);
   }
-  .chip.assist{background:var(--grey-node);color:#fff;border-color:var(--grey-node-dark)}
+  .chip.assist{background:var(--gray-node);color:#fff;border-color:var(--gray-node-dark)}
 
   .options{display:grid;gap:14px;margin:0 0 10px}
   .opt{
@@ -285,7 +287,7 @@
   .reveal .verdict .vmark{width:34px;height:34px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
   .reveal .verdict.good .vmark{background:var(--good)}
   .reveal .verdict.bad .vmark{background:var(--bad)}
-  .reveal .verdict.assisted .vmark{background:var(--grey-node-dark)}
+  .reveal .verdict.assisted .vmark{background:var(--gray-node-dark)}
   .reveal .addr-line{font-size:clamp(17px,5vw,22px);display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0}
   .reveal .bars9{max-width:440px;margin:12px 0 2px}
   .feature-line{
@@ -327,7 +329,7 @@
   .recap li .c{color:var(--ink-soft);font-size:13px;text-align:right}
   .recap li .mark{flex:none;font-weight:900;width:26px;height:26px;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
   .recap li .mark.good{background:var(--good)} .recap li .mark.bad{background:var(--bad)}
-  .recap li .mark.assist{background:var(--grey-node-dark);font-size:12px}
+  .recap li .mark.assist{background:var(--gray-node-dark);font-size:12px}
   .recap li .who-dot{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:6px;border:1.5px solid rgba(0,0,0,.3);vertical-align:-1px}
 
   /* ---------- footer / compliance ---------- */

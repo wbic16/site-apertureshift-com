@@ -24,6 +24,8 @@
 <meta property="og:image:alt" content="Roads to the Future — a small sun over a brick">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:secure_url" content="https://apertureshift.com/favicon.svg">
+<meta property="og:image:width" content="64">
+<meta property="og:image:height" content="64">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Scroll Seeker — Roads to the Future">
 <meta name="twitter:description" content="Scroll Seeker — a free same-screen brick game. A word is hiding somewhere on the map. Walk the K'Nex roads from word to word, follow the distance, and find it.">
@@ -542,7 +544,7 @@
       <p>In Singular, every word lives somewhere. Each word has an address — <strong>nine numbers</strong>, written in three groups of three. A word&rsquo;s address is the <strong>average of the addresses of every scroll that contains it</strong>, so no single scroll decides where a word lives: every scroll that holds it pulls a little, and the word settles where the pulls balance.</p>
       <p>That is why <strong>near in meaning is near in address</strong>. Words that keep showing up in the same kinds of scrolls drift together on the map, and words that never meet stay far apart. Distance here is the straight-line (Euclidean) distance through all nine numbers — the same measure the game shows you.</p>
       <p><strong>Seeking is walking the map by distance.</strong> You never see the whole map at once. You stand on one word, read how far the hidden word is, look at the five roads out — the five words nearest to where you stand — and choose. A hop that shrinks the distance is usually a hop toward the meaning. That is graph traversal, and it is also how the Exocortex itself is searched: start anywhere, follow the closeness, arrive.</p>
-      <p><strong>Watch for dead ends.</strong> Some words are local traps: every road out of them leads farther from the hidden word, and following the distance down alone will bounce you back and forth forever. The way out is a deliberate detour — take the hop that goes farther, and come at the target from a new side. The clue is your map out: the hidden word <em>lives beside</em> two named words, so when the distance stalls, aim for one of those neighbours and walk in through it. Par routes sometimes spend one hop going farther to save three coming back.</p>
+      <p><strong>Watch for dead ends.</strong> Some words are local traps: every road out of them leads farther from the hidden word, and following the distance down alone will bounce you back and forth forever. The way out is a deliberate detour — take the hop that goes farther, and come at the target from a new side. The clue is your map out: the hidden word <em>lives beside</em> two named words, so when the distance stalls, aim for one of those neighbors and walk in through it. Par routes sometimes spend one hop going farther to save three coming back.</p>
       <p><strong>Par</strong> is the shortest possible walk, worked out from the real map before you start. Match it and the route you found is one of the best routes there is. Take a longer way and you still arrive — the map forgives wandering; it just keeps count.</p>
       <p><strong>Every expedition is dealt, not fixed.</strong> The six quests are drawn from the real map for one instance — seeded by the current week and a generation counter kept on this device, and shown on the start screen with its seed. The first quest always starts at <em>home</em>; each later quest starts where the one before ended. Pars are always 2, 3, 4, 5, then two-word hunts of 6 and 7, each worked out from the map at deal time. Finish all six quests and the generation steps up, so the next expedition is a different set of hunts. The map itself — the thirty words, their addresses, and the five roads out of every word — never changes, and <strong>Two Seekers</strong> and <strong>Race</strong> face the same dealt instance as a solo seeker.</p>
       <p><strong>Two Seekers</strong> is one journey walked together: Red and Blue alternate hops on the same trail, and the stars belong to the team. <strong>Race</strong> puts two markers on the same map chasing the same hidden word — alternating hops, each from your own position, first to land on it wins the quest.</p>
@@ -657,7 +659,7 @@
   /* ------- quests are dealt, not fixed: hidden targets drawn per instance -------
      Par slots never change: single-word hunts at exactly 2, 3, 4, 5 hops, then
      two-leg hunts totalling 6 and 7. Every par is the BFS shortest path over the
-     real 5-nearest-neighbour graph, computed at deal time from the atlas data.
+     real 5-nearest-neighbor graph, computed at deal time from the atlas data.
      Quest 1 starts at "home"; each later quest starts where the previous ended. */
   var QUEST_TITLES = ["First Steps","The Warm Quarter","Deep Country","The Far Reach","The Quiet Crossing","The Long Road"];
   var SINGLE_PARS = [2, 3, 4, 5];
